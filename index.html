@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aqlli issiqxona</title>
+<meta name="description" content="Aqlli issiqxona — harorat, gaz, tuproq namligi va qurilmalar holati jonli rejimda">
+<meta name="theme-color" content="#1f7a3a">
+<script>
+  // Ilovani alohida app qilib o'rnatish uchun ma'lumot (manifest) — shu faylning o'zida
+  (function () {
+    var i192 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEPElEQVR4Xu3dPY4cVRSG4TZy7oiYxKuwSB2RjlgDTogRK2AHZg3IqSNSlsEOiNgBsgq1xvPTXVVfTd97z32e1NVtufrVObc8Lc2r7359d4K9vtn7QvhCQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERAV/z1y6drl0xNQJcs9Wjogld+X9iTHkfz/W93U4+aZwjoCRdGjowesMIeurywLv/phAT0lTV9rLlmHlbY/7ZmYZctBPTF1nrOZGSF7a8nKa+M2QPaPXvO8ncY2rwr7NgPftpdNmlAx9Yz85FoxhX2QvXMeSSaLqCXq2fx0u/fm4lW2C0/2nmORLMEdMt6pjoSTbHCmtQzyTqrH1CreiY5ElVeYW3Tua/wkahsQP3UU/tIVHOFdVhP1SNRwYD6rKfqkajUCus5napHojoTaJR6iu2yIhNooHqKjaLhAxo0nTKPZmOvsNHrKbDOBg6oQD0FHs1GXWFl6hn9SDReQCXTGfdINNgKq13PiEeikQIqX8+IR6JhVtgk9Qx3JBogoAnTGehI1PsKm7meIY5EXQc0eT1DHIn6XWHqeaDPrzX2GJB0ntNhQ92tMPVc0OHN6SugDm9Qb3q7RR2tsN5uTec6WWddBCSdfXpoqH1A49bzw6cPjz/4z3cf99WwT/OGGgc0Yj1PdtOwpLYNtQxouHpWpnPfzQZSq4zaBDRcOqfTnnoWtRtq8Bg/VT1JeVs1ubFtJtADTf7l6+3YXLc5ErVaW/c1mEBUIqArDhk/t1xkN/b6xn9fc88FcbOjbjGzBHR1kJwvUNImU6ywq/Xct+liik+gfTUsr/r3739Op9Obt9+q5ILKE2hfPWfSWaNyQIdY5lCu6tGqbEDh+FkYQlfVDOiQes4N5UOo6vg5nYoGdLikocL1CGiDfR3se9VAij/GH2upYeV+LJ/OQkCbncvo4SutzQlov0lmzGU1n8IO/GiT4/MMagZ01BdJ1XNV2YC4jcoBhYvM+FmjckDLItuR0ee7j+pZqXhAi00NbbqYWR7jL//nzdbIOJsloDMD5lhTrDBejoCICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIyHQ/jf/jp/drbtjPjy5a+cIff/9zzfuXYQIRERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARARHp4pfuMi4TiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIyH+xaR/3LmF+CQAAAABJRU5ErkJggg==";
+    var i512 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAMtUlEQVR4Xu3dPXJkVxmAYZlyTkTshFW4SImculgDTogpr4AdmDVQTh2Rsgx2QMQOKFdTbVkaaVrd9+ec8z5P6vHM7da939vf0fx88dX3Xz8B0POb3ksG4GcCABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECQNq//vpj+vXTJgB0Xaa/BpD1xVfff5198WS9Hvp/+Nu32XeDLAEg552P/DJAiiMgWt4/8Hn/v8JiBICQW+b7LT8G1uAIiISPjnVnQRQIAOv76PS/kgHW5giIxd09/f0OUZYnAKzskel/8fjPAMNyBMSath3czoJYkgCwoG2n/5UMsBhHQKxmp+nvOIj1CABL2W/6X+z988ORHAGxiCNHs7Mg1iAArODI6X8lA8zOERDTO2X6Ow5iAQLA3M6a/hfn/urwIEdAzGqc4essiEkJAFMaZ/pfyQDTcQTEfAac/o6DmJEAMJkxp//FyNcGrzkCYhqzjFdnQcxCAJjDLNP/SgYYnyMgJjDd9HccxBQEgNHNOP0v5r1yIhwBMa41BqizIIYlAAxqjel/JQMMyBEQI1ps+jsOYkwCwHDWm/4Xq74u5uUIiIEURqSzIMYhAIyiMP2vZIAROAJiCKnp7ziIQQgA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Y67nT3//581XBLuwAQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAER98dX3X0dfOkCbDQAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAg6n8M9OVIxlR97wAAAABJRU5ErkJggg==";
+    var page = location.href.split("#")[0].split("?")[0];
+    var scope = page.substring(0, page.lastIndexOf("/") + 1);
+    var m = {
+      id: page, name: "Aqlli issiqxona", short_name: "Issiqxona",
+      description: "Harorat, gaz, tuproq namligi va qurilmalar holati jonli rejimda",
+      start_url: page, scope: scope, display: "standalone", display_override: ["standalone", "minimal-ui"],
+      orientation: "portrait", lang: "uz", background_color: "#f3f6f2", theme_color: "#1f7a3a",
+      icons: [{ src: i192, sizes: "192x192", type: "image/png", purpose: "any" },
+              { src: i512, sizes: "512x512", type: "image/png", purpose: "any" },
+              { src: i512, sizes: "512x512", type: "image/png", purpose: "maskable" }]
+    };
+    function add(rel, href, type) { var l = document.createElement("link"); l.rel = rel; l.href = href; if (type) l.type = type; document.head.appendChild(l); }
+    add("manifest", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m)));
+    add("icon", i192, "image/png");
+    add("apple-touch-icon", i192);
+  })();
+</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Issiqxona">
+<style>
+/* Aqlli issiqxona — dizayn (CSS3: o'zgaruvchilar, Grid, qorong'i rejim, animatsiyalar, moslashuvchan) */
+  :root{
+    --bg:#f3f6f2; --card:#ffffff; --text:#1d2a1f; --muted:#66756a; --line:#e2e8e1;
+    --green:#1f7a3a; --green-soft:#e3f2e6; --red:#d32f2f; --red-soft:#fde7e7;
+    --amber:#b26a00; --amber-soft:#fff3dc; --blue:#1565c0; --blue-soft:#e3eefb;
+    --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1511; --card:#18211b; --text:#e6efe8; --muted:#93a398; --line:#26332a;
+      --green:#5cc47a; --green-soft:#1d3324; --red:#ff6b6b; --red-soft:#3a1d1d;
+      --amber:#ffb74d; --amber-soft:#3a2d17; --blue:#64a8ff; --blue-soft:#1a2a3d;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom)}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);
+    display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .logo{font-size:26px}
+  .title{flex:1;min-width:0}
+  .title h1{font-size:18px;margin:0;line-height:1.2}
+  .title small{color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 10px;border-radius:999px;
+    background:var(--line);color:var(--muted);white-space:nowrap}
+  .badge i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+  .badge.on{background:var(--green-soft);color:var(--green)}
+  .badge.off{background:var(--red-soft);color:var(--red)}
+  .badge.wait{background:var(--amber-soft);color:var(--amber)}
+  .menu-btn{border:0;background:transparent;color:var(--text);font-size:24px;cursor:pointer;padding:4px 8px;border-radius:8px}
+  .menu-btn:hover{background:var(--line)}
+  .menu{position:absolute;right:14px;top:58px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:240px;padding:6px;display:none}
+  .menu.open{display:block}
+  .menu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);
+    padding:10px 12px;border-radius:8px;font-size:15px;cursor:pointer}
+  .menu button:hover{background:var(--line)}
+
+  main{max-width:1000px;margin:0 auto;padding:16px}
+  .alert{display:none;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:14px;
+    padding:14px 16px;margin-bottom:14px;font-weight:600;animation:pulse 1.2s infinite}
+  .alert.show{display:flex}
+  @keyframes pulse{50%{opacity:.75}}
+  .note{display:none;background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+  .note.show{display:block}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:6px;min-height:150px}
+  .card .head{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+  .card .head span{font-size:20px}
+  .value{font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .value small{font-size:16px;font-weight:600;color:var(--muted);margin-left:2px}
+  .sub{color:var(--muted);font-size:13px}
+  .pill{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+  .pill.good{background:var(--green-soft);color:var(--green)}
+  .pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .pill.bad{background:var(--red-soft);color:var(--red)}
+  .pill.info{background:var(--blue-soft);color:var(--blue)}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:auto}
+  .bar b{display:block;height:100%;width:0;border-radius:99px;background:var(--green);transition:width .6s}
+  canvas.spark{width:100%;height:38px;margin-top:auto}
+
+  .devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+  .dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+  .dev .ic{font-size:26px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--line)}
+  .dev.on .ic{background:var(--green-soft)}
+  .dev .nm{font-size:13px;color:var(--muted)}
+  .dev .st{font-weight:700}
+  .dev.on .st{color:var(--green)}
+  .dev.on .ic .spin{display:inline-block;animation:spin 1.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  h2{font-size:15px;color:var(--muted);font-weight:600;margin:22px 4px 10px}
+  table.extra{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  table.extra td{padding:8px 12px;border-bottom:1px solid var(--line)}
+  table.extra tr:last-child td{border-bottom:0}
+  table.extra td:first-child{color:var(--muted);width:45%}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px}
+
+  dialog{border:0;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--text)}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  .dlg{padding:20px}
+  .dlg h3{margin:0 0 12px}
+  .dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  .dlg input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
+  .dlg p{font-size:14px;color:var(--muted);margin:8px 0}
+  .dlg ol{padding-left:20px;font-size:14px}
+  .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;background:var(--line);color:var(--text)}
+  .btn.primary{background:var(--green);color:#fff}
+
+  /* --- qo'shimcha: silliq effektlar, klaviatura, telefon --- */
+  .card,.dev{transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease}
+  @media (hover:hover){
+    .card:hover,.dev:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.08);border-color:var(--green-soft)}
+  }
+  .dev.on{border-color:var(--green-soft)}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .value{transition:color .3s}
+  @media (max-width:520px){
+    header{padding:12px 14px}
+    .title small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    main{padding:12px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .card{min-height:0;padding:12px;border-radius:14px}
+    .card .head{font-size:12.5px}
+    .card .head span{font-size:17px}
+    .value{font-size:26px}
+    .value small{font-size:13px}
+    .pill{font-size:12px;padding:3px 8px}
+    .sub{font-size:11.5px}
+    .devices{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .dev{padding:10px;gap:10px}
+    .dev .ic{width:40px;height:40px;font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌱</div>
+  <div class="title">
+    <h1>Aqlli issiqxona</h1>
+    <small id="updated">Ulanmoqda…</small>
+  </div>
+  <span class="badge wait" id="badge"><i></i><span id="badgeText">Ulanmoqda</span></span>
+  <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+  <div class="menu" id="menu">
+    <button id="installBtn">📲 Ilovani yuklab olish</button>
+    <button id="refreshBtn">🔄 Hozir yangilash</button>
+    <button id="settingsBtn">⚙️ Ulanish sozlamalari</button>
+    <button id="aboutBtn">ℹ️ Loyiha haqida</button>
+  </div>
+</header>
+
+<main>
+  <div class="alert" id="gasAlert">⚠️ <span>GAZ XAVFI! Xonani shamollating, olov yoqmang.</span></div>
+  <div class="note" id="note"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="head"><span>🪴</span> O'simlik namligi</div>
+      <div class="value" id="soilV">—</div>
+      <span class="pill" id="soilP">Kutilmoqda</span>
+      <div class="sub" id="soilS"></div>
+      <canvas class="spark" id="soilC"></canvas>
+    </div>
+    <div class="card">
+      <div class="head"><span>💨</span> Uydagi gaz miqdori</div>
+      <div class="value" id="gasV">—</div>
+      <span class="pill" id="gasP">Kutilmoqda</span>
+      <div class="sub" id="gasS"></div>
+      <canvas class="spark" id="gasC"></canvas>
+    </div>
+    <div class="card">
+      <div class="head"><span>🌡️</span> Uydagi harorat</div>
+      <div class="value" id="tempV">—</div>
+      <span class="pill" id="tempP">Kutilmoqda</span>
+      <div class="sub" id="tempS"></div>
+      <canvas class="spark" id="tempC"></canvas>
+    </div>
+    <div class="card">
+      <div class="head"><span>💧</span> Havo namligi</div>
+      <div class="value" id="humV">—</div>
+      <span class="pill" id="humP">Kutilmoqda</span>
+      <div class="sub" id="humS"></div>
+      <div class="bar"><b id="humB"></b></div>
+    </div>
+  </div>
+
+  <div class="devices">
+    <div class="dev" id="pumpD"><div class="ic">🚿</div><div><div class="nm">Nasos</div><div class="st" id="pumpT">—</div></div></div>
+    <div class="dev" id="fanD"><div class="ic"><span class="spin">🌀</span></div><div><div class="nm">Ventilator</div><div class="st" id="fanT">—</div></div></div>
+    <div class="dev" id="winD"><div class="ic">🪟</div><div><div class="nm">Oyna (servo)</div><div class="st" id="winT">—</div></div></div>
+    <div class="dev" id="chipD"><div class="ic">🔲</div><div><div class="nm">ESP32 harorati</div><div class="st" id="chipT">—</div></div></div>
+  </div>
+
+  <h2 id="extraH" hidden>Boshqa ma'lumotlar</h2>
+  <table class="extra" id="extra" hidden><tbody></tbody></table>
+</main>
+
+<footer>Aqlli issiqxona · ESP32-S3 · ma'lumotlar har bir necha soniyada yangilanadi</footer>
+
+<dialog id="settingsDlg"><form method="dialog" class="dlg">
+  <h3>⚙️ Ulanish sozlamalari</h3>
+  <p>Faqat shu qurilmada saqlanadi. Odatda o'zgartirish shart emas.</p>
+  <label for="sDb">Supabase loyiha manzili (Project URL)</label>
+  <input id="sDb" placeholder="https://xxxx.supabase.co">
+  <label for="sPath">Publishable (anon) kalit</label>
+  <input id="sPath" placeholder="sb_publishable_...">
+  <label for="sInt">Yangilash oralig'i (soniya)</label>
+  <input id="sInt" type="number" min="2" max="120">
+  <div class="row">
+    <button class="btn" value="reset" id="sReset">Standart</button>
+    <button class="btn" value="cancel">Bekor</button>
+    <button class="btn primary" value="save" id="sSave">Saqlash</button>
+  </div>
+</form></dialog>
+
+<dialog id="infoDlg"><form method="dialog" class="dlg">
+  <h3 id="infoTitle"></h3>
+  <div id="infoBody"></div>
+  <div class="row"><button class="btn primary" value="ok">Yopish</button></div>
+</form></dialog>
+
+<script>
+/* Aqlli issiqxona — mantiq (JavaScript, kutubxonasiz) */
+"use strict";
+/* =====================================================================
+   1. STANDART ULANISH — Supabase loyihangiz (tayyor yozilgan)
+   ===================================================================== */
+const DEFAULTS = {
+  dbUrl: "https://jwllhcvixqikahzvqpft.supabase.co",
+  key:   "sb_publishable_Tp8c5EXX-ij5zK8TWXVtMQ_pjECAW-N",
+  table: "greenhouse_status",
+  interval: 4
+};
+
+/* =====================================================================
+   2. MOSLASHUVCHAN O'QISH
+   ESP32 kodi o'zgarsa ham (maydon nomi, joylashuvi, turi) sayt
+   ishlayveradi: har bir ko'rsatkich bir nechta nom bo'yicha qidiriladi,
+   matn/son/boolean avtomatik tushuniladi, yo'q ma'lumot "—" bo'lib qoladi,
+   yangi noma'lum maydonlar "Boshqa ma'lumotlar"da chiqadi.
+   ===================================================================== */
+const FIELDS = {
+  soil:      ["soil","soilpct","soilpercent","soilmoisture","moisture","namlik","tuproq","tuproqnamligi","yernamligi","plantmoisture"],
+  soilRaw:   ["soilraw","soiladc","moistureraw","tuproqxom"],
+  soilMin:   ["soilmin","soilthreshold","soillimit","namlikchegara","minsoil"],
+  gas:       ["gas","gaspct","gaspercent","gaslevel","gaz","gazmiqdori","airquality","mq2","mq135","mq"],
+  gasRaw:    ["gasraw","gasadc","gazxom"],
+  gasLimit:  ["gaslimit","gasthreshold","gazchegara","gasmax"],
+  gasAlarm:  ["gasalarm","gasalert","gasdanger","gazxavfi","alarm","danger"],
+  gasWarmup: ["gaswarmup","warmup","gasheating","qizimoqda"],
+  temp:      ["temp","temperature","roomtemp","harorat","xonaharorati","tempc","t"],
+  hum:       ["hum","humidity","roomhum","havonamligi","rh","h"],
+  pump:      ["pump","pumpon","nasos","nasosholati","watering"],
+  pumpState: ["pumpstate","pumpmode","nasosrejim"],
+  fan:       ["fan","fanon","ventilator","cooler","kuler"],
+  window:    ["window","windowopen","oyna","servo","servoopen"],
+  chipTemp:  ["chiptemp","esptemp","cputemp","boardtemp","chipharorat"],
+  waterCount:["watercount","watered","sugorishsoni"],
+  rssi:      ["rssi","wifi","signal"],
+  uptime:    ["uptime","ishvaqti"],
+  updated:   ["updatedat","timestamp","lastupdate","ts","time","vaqt"]
+};
+const LABELS = { dhtok:"DHT22 holati", soilraw:"Tuproq (xom qiymat)", gasraw:"Gaz (xom qiymat)",
+  watercount:"Sug'orishlar soni", rssi:"WiFi signali", uptime:"Ishlash vaqti", gaslimit:"Gaz chegarasi",
+  soilmin:"Namlik chegarasi", pumpstate:"Nasos rejimi" };
+
+const norm = k => String(k).toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function flatten(obj, prefix = "", out = {}) {
+  if (obj === null || typeof obj !== "object") return out;
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? prefix + "." + k : k;
+    if (v && typeof v === "object" && !Array.isArray(v) && !(".sv" in v)) flatten(v, key, out);
+    else out[key] = v;
+  }
+  return out;
+}
+
+// flat obyektdan nomlar ro'yxati bo'yicha birinchi topilgan qiymat
+function pick(flat, names, used) {
+  const keys = Object.keys(flat);
+  for (const n of names) {
+    const hit = keys.find(k => norm(k.split(".").pop()) === n);
+    if (hit !== undefined && flat[hit] !== null && flat[hit] !== undefined && flat[hit] !== "") {
+      used.add(hit);
+      return flat[hit];
+    }
+  }
+  return undefined;
+}
+
+function toNum(v) {
+  if (typeof v === "number") return isFinite(v) ? v : undefined;
+  if (typeof v === "string") {
+    const n = parseFloat(v.replace(",", ".").replace(/[^0-9.\-]/g, ""));
+    return isFinite(n) ? n : undefined;
+  }
+  if (typeof v === "boolean") return v ? 1 : 0;
+  return undefined;
+}
+
+function toBool(v) {
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return v !== 0;
+  if (typeof v === "string") {
+    const s = norm(v);
+    if (["true","on","1","yes","ha","yoniq","yoqilgan","ochiq","open","watering","running","active","danger","xavf"].includes(s)) return true;
+    if (["false","off","0","no","yoq","ochiq_emas","ochirilgan","yopiq","closed","idle","stopped","soaking","safe","xavfsiz"].includes(s)) return false;
+  }
+  return undefined;
+}
+
+function toTime(v) {
+  if (typeof v === "string" && /\d{4}-\d{2}-\d{2}/.test(v)) { const d = Date.parse(v); if (!isNaN(d)) return d; }
+  let n = toNum(v);
+  if (n === undefined && typeof v === "string") { const d = Date.parse(v); if (!isNaN(d)) n = d; }
+  if (n === undefined) return undefined;
+  if (n < 1e11) n *= 1000;                 // soniyada bo'lsa
+  return (n > 1.4e12 && n < 4e12) ? n : undefined;
+}
+
+const inRange = (n, lo, hi) => n !== undefined && n >= lo && n <= hi ? n : undefined;
+
+function interpret(raw) {
+  const flat = flatten(raw);
+  const used = new Set();
+  const g = name => pick(flat, FIELDS[name], used);
+  const d = {};
+
+  // tuproq namligi
+  let soil = toNum(g("soil"));
+  d.soilRaw = toNum(g("soilRaw"));
+  if (soil !== undefined && soil > 100) { d.soilRaw = d.soilRaw ?? soil; soil = undefined; }  // xom qiymat kelgan
+  d.soil = inRange(soil, 0, 100);
+  d.soilMin = inRange(toNum(g("soilMin")), 0, 100);
+
+  // gaz
+  let gas = toNum(g("gas"));
+  d.gasRaw = toNum(g("gasRaw"));
+  if (gas !== undefined && gas > 100 && gas <= 4095) { d.gasRaw = d.gasRaw ?? gas; gas = gas * 100 / 4095; }
+  else if (gas === undefined && d.gasRaw !== undefined && d.gasRaw <= 4095) gas = d.gasRaw * 100 / 4095;
+  d.gas = inRange(gas, 0, 100);
+  d.gasLimit = inRange(toNum(g("gasLimit")), 1, 100);
+  d.gasWarmup = toBool(g("gasWarmup"));
+  let alarm = toBool(g("gasAlarm"));
+  if (alarm === undefined && d.gas !== undefined && d.gasLimit !== undefined && !d.gasWarmup) alarm = d.gas >= d.gasLimit;
+  d.gasAlarm = alarm;
+
+  // havo
+  d.temp = inRange(toNum(g("temp")), -40, 85);
+  d.hum  = inRange(toNum(g("hum")), 0, 100);
+
+  // qurilmalar
+  const ps = g("pumpState");
+  d.pumpState = typeof ps === "string" ? ps : undefined;
+  let pump = toBool(g("pump"));
+  if (pump === undefined && d.pumpState) pump = toBool(d.pumpState);
+  d.pump = pump;
+  d.fan = toBool(g("fan"));
+  const w = g("window");
+  d.window = toBool(w);
+  if (d.window === undefined && toNum(w) !== undefined) d.window = toNum(w) > 10;   // servo burchagi kelsa
+  d.chipTemp = inRange(toNum(g("chipTemp")), -20, 130);
+
+  d.waterCount = toNum(g("waterCount"));
+  d.rssi = toNum(g("rssi"));
+  d.uptime = toNum(g("uptime"));
+  d.updated = toTime(g("updated"));
+
+  // ishlatilmagan maydonlar — "Boshqa ma'lumotlar" uchun
+  d.extra = Object.entries(flat).filter(([k, v]) => !used.has(k) && v !== null && typeof v !== "object" && norm(k) !== "id");
+  return d;
+}
+
+/* =====================================================================
+   3. SOZLAMALAR (localStorage + URL parametrlari ?db=...&key=...&table=...)
+   ===================================================================== */
+const LS_SET = "issiqxona.settings", LS_LAST = "issiqxona.last", LS_HIST = "issiqxona.hist";
+const ls = {
+  get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+function settings() {
+  const s = Object.assign({}, DEFAULTS, ls.get(LS_SET, {}));
+  const q = new URLSearchParams(location.search);
+  if (q.get("db")) s.dbUrl = q.get("db");
+  if (q.get("key")) s.key = q.get("key");
+  if (q.get("table")) s.table = q.get("table");
+  s.interval = Math.min(120, Math.max(2, Number(s.interval) || DEFAULTS.interval));
+  return s;
+}
+function dataUrl(s) {
+  const base = String(s.dbUrl || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+  const table = encodeURIComponent(String(s.table || DEFAULTS.table).trim());
+  return base + "/rest/v1/" + table + "?id=eq.1&select=*";
+}
+
+/* =====================================================================
+   4. KO'RSATISH
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const fmt = (n, dec = 0) => n === undefined ? "—" : Number(n).toFixed(dec).replace(".", ",");
+function pill(el, text, cls) { el.textContent = text; el.className = "pill" + (cls ? " " + cls : ""); }
+function setDev(id, on, onText, offText) {
+  const el = $(id + "D"), t = $(id + "T");
+  el.classList.toggle("on", on === true);
+  t.textContent = on === undefined ? "—" : (on ? onText : offText);
+}
+function ago(ms) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  if (s < 60) return s + " soniya oldin";
+  if (s < 3600) return Math.round(s / 60) + " daqiqa oldin";
+  if (s < 86400) return Math.round(s / 3600) + " soat oldin";
+  return Math.round(s / 86400) + " kun oldin";
+}
+
+let hist = ls.get(LS_HIST, { soil: [], gas: [], temp: [] });
+function pushHist(d) {
+  for (const k of ["soil", "gas", "temp"]) {
+    if (d[k] === undefined) continue;
+    hist[k] = (hist[k] || []).concat(d[k]).slice(-40);
+  }
+  ls.set(LS_HIST, hist);
+}
+function spark(id, arr, color) {
+  const c = $(id); if (!c) return;
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (!w || !h) return;
+  c.width = w * dpr; c.height = h * dpr;
+  const x = c.getContext("2d"); x.scale(dpr, dpr); x.clearRect(0, 0, w, h);
+  const a = (arr || []).filter(v => typeof v === "number");
+  if (a.length < 2) return;
+  let lo = Math.min(...a), hi = Math.max(...a); if (hi - lo < 1) { hi += .5; lo -= .5; }
+  x.beginPath();
+  a.forEach((v, i) => { const px = i / (a.length - 1) * (w - 2) + 1, py = h - 3 - (v - lo) / (hi - lo) * (h - 6);
+    i ? x.lineTo(px, py) : x.moveTo(px, py); });
+  x.strokeStyle = color; x.lineWidth = 2; x.lineJoin = "round"; x.stroke();
+}
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function render(d) {
+  // --- o'simlik ---
+  $("soilV").innerHTML = d.soil !== undefined ? fmt(d.soil) + "<small>%</small>"
+                       : (d.soilRaw !== undefined ? fmt(d.soilRaw) + "<small>xom</small>" : "—");
+  const min = d.soilMin ?? 35;
+  if (d.pump === true) pill($("soilP"), "💧 Suv quyilyapti", "info");
+  else if (d.soil === undefined) pill($("soilP"), "Scanning…", "");
+  else if (d.soil < min) pill($("soilP"), "Suv kerak", "bad");
+  else if (d.soil < min + 15) pill($("soilP"), "Yaxshi", "warn");
+  else pill($("soilP"), "A'lo", "good");
+  $("soilS").textContent = d.soilMin !== undefined ? `Suv quyish chegarasi: ${d.soilMin}%` : "";
+
+  // --- gaz ---
+  $("gasV").innerHTML = d.gas !== undefined ? fmt(d.gas) + "<small>%</small>" : "—";
+  if (d.gasWarmup) pill($("gasP"), "Datchik qizimoqda", "warn");
+  else if (d.gasAlarm === true) pill($("gasP"), "⚠️ XAVF!", "bad");
+  else if (d.gasAlarm === false) pill($("gasP"), "Xavfsiz", "good");
+  else pill($("gasP"), d.gas !== undefined ? "O'lchanmoqda" : "Kutilmoqda", "");
+  $("gasS").textContent = d.gasLimit !== undefined ? `Signal chegarasi: ${d.gasLimit}%` : "";
+  $("gasAlert").classList.toggle("show", d.gasAlarm === true);
+
+  // --- harorat ---
+  $("tempV").innerHTML = d.temp !== undefined ? fmt(d.temp, 1) + "<small>°C</small>" : "—";
+  if (d.temp === undefined) pill($("tempP"), "Datchik javob bermayapti", "");
+  else if (d.temp < 15) pill($("tempP"), "Sovuq", "info");
+  else if (d.temp <= 28) pill($("tempP"), "Qulay", "good");
+  else if (d.temp <= 33) pill($("tempP"), "Issiq", "warn");
+  else pill($("tempP"), "Juda issiq", "bad");
+  $("tempS").textContent = "";
+
+  // --- havo namligi ---
+  $("humV").innerHTML = d.hum !== undefined ? fmt(d.hum) + "<small>%</small>" : "—";
+  if (d.hum === undefined) pill($("humP"), "Ma'lumot yo'q", "");
+  else if (d.hum < 30) pill($("humP"), "Quruq", "warn");
+  else if (d.hum <= 65) pill($("humP"), "Me'yorida", "good");
+  else pill($("humP"), "Nam", "info");
+  $("humB").style.width = (d.hum ?? 0) + "%";
+
+  // --- qurilmalar ---
+  setDev("pump", d.pump, "Yoniq", "O'chiq");
+  setDev("fan", d.fan, "Yoniq", "O'chiq");
+  setDev("win", d.window, "Ochiq", "Yopiq");
+  $("chipT").textContent = d.chipTemp !== undefined ? fmt(d.chipTemp, 1) + " °C" : "—";
+  $("chipD").classList.toggle("on", d.fan === true);
+
+  // --- boshqa ma'lumotlar ---
+  const rows = [];
+  if (d.waterCount !== undefined) rows.push(["Sug'orishlar soni", fmt(d.waterCount)]);
+  if (d.rssi !== undefined) rows.push(["WiFi signali", d.rssi + " dBm"]);
+  if (d.uptime !== undefined) { const u = d.uptime; rows.push(["Ishlash vaqti",
+      `${Math.floor(u / 3600)} soat ${Math.floor(u % 3600 / 60)} daqiqa`]); }
+  if (d.pumpState) rows.push(["Nasos rejimi", ({idle:"Kutish", watering:"Suv quyilyapti", soaking:"Shimilishini kutish"})[d.pumpState] || d.pumpState]);
+  for (const [k, v] of d.extra) {
+    const last = norm(k.split(".").pop());
+    rows.push([LABELS[last] || k, typeof v === "boolean" ? (v ? "Ha" : "Yo'q") : String(v)]);
+  }
+  const tb = $("extra").tBodies[0];
+  tb.innerHTML = "";
+  for (const [k, v] of rows) {
+    const tr = tb.insertRow(); tr.insertCell().textContent = k; tr.insertCell().textContent = v;
+  }
+  $("extra").hidden = $("extraH").hidden = rows.length === 0;
+
+  // --- grafiklar ---
+  spark("soilC", hist.soil, css("--green"));
+  spark("gasC", hist.gas, css("--amber"));
+  spark("tempC", hist.temp, css("--red"));
+}
+
+/* =====================================================================
+   5. ONLAYN / OFLAYN HOLAT
+   Qurilma ma'lumoti o'zgarishini kuzatamiz — ESP32 vaqt maydonini
+   yubormasa ham ishlaydi.
+   ===================================================================== */
+let lastPayload = null, lastChange = 0, lastFetchOk = 0, deviceTime;
+function updateBadge() {
+  const s = settings(), now = Date.now();
+  const staleAfter = Math.max(30000, s.interval * 1000 * 6);
+  const b = $("badge"), t = $("badgeText");
+  let since = deviceTime && Math.abs(now - deviceTime) < 365 * 864e5 ? deviceTime : lastChange;
+  if (!lastFetchOk) { b.className = "badge wait"; t.textContent = "Ulanmoqda"; }
+  else if (now - lastFetchOk > staleAfter) { b.className = "badge off"; t.textContent = "Internet yo'q"; }
+  else if (!lastChange || now - lastChange > staleAfter) { b.className = "badge off"; t.textContent = "Qurilma oflayn"; }
+  else { b.className = "badge on"; t.textContent = "Onlayn"; }
+  $("updated").textContent = since ? "Yangilandi: " + ago(now - since) : "Ma'lumot kutilmoqda…";
+}
+
+function note(text) { $("note").textContent = text || ""; $("note").classList.toggle("show", !!text); }
+
+/* =====================================================================
+   6. MA'LUMOT OLISH (xatolarga chidamli)
+   ===================================================================== */
+let timer = null, failures = 0, busy = false;
+async function poll() {
+  if (busy) return;
+  busy = true;
+  clearTimeout(timer);
+  const s = settings();
+  try {
+    if (!s.dbUrl || !s.key) {
+      note("Supabase manzili yoki kaliti kiritilmagan: menyu → ⚙️ Ulanish sozlamalari.");
+      throw new Error("no-url");
+    }
+    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 10000);
+    const res = await fetch(dataUrl(s), { cache: "no-store", signal: ctrl.signal, headers: { apikey: s.key } });
+    clearTimeout(to);
+    if (res.status === 401 || res.status === 403) { note("Ma'lumotni o'qishga ruxsat yo'q — kalitni yoki Supabase'dagi 2-qadam kodini tekshiring."); throw new Error("denied"); }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    let raw;
+    try { raw = JSON.parse(text); } catch { throw new Error("bad-json"); }
+    lastFetchOk = Date.now();
+    failures = 0;
+
+    if (Array.isArray(raw)) raw = raw[0];                 // Supabase jadval qatori
+    const empty = raw && typeof raw === "object" && raw.data && typeof raw.data === "object" && !Object.keys(raw.data).length;
+    if (raw === null || raw === undefined || empty) {
+      note("Qurilma hali ma'lumot yubormagan. ESP32 yoqilganini va WiFi'ga ulanganini tekshiring.");
+    } else {
+      if (typeof raw !== "object") raw = { value: raw };
+      note("");
+      if (text !== lastPayload) { lastPayload = text; lastChange = Date.now(); }
+      const d = interpret(raw);
+      deviceTime = d.updated;
+      pushHist(d);
+      render(d);
+      ls.set(LS_LAST, { raw, at: Date.now() });
+    }
+  } catch (e) {
+    failures++;
+    if (e.message !== "no-url" && e.message !== "denied" && failures > 2) note("Ma'lumot olinmadi, qayta urinilmoqda… (" + e.message + ")");
+  } finally {
+    busy = false;
+    updateBadge();
+    const wait = failures ? Math.min(30, s.interval * 2 ** Math.min(failures, 3)) : s.interval;
+    if (!document.hidden) timer = setTimeout(poll, wait * 1000);
+  }
+}
+
+document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); else clearTimeout(timer); });
+window.addEventListener("online", poll);
+window.addEventListener("resize", () => { const last = ls.get(LS_LAST); if (last && last.raw) render(interpret(last.raw)); });
+setInterval(updateBadge, 5000);
+
+/* =====================================================================
+   7. MENYU, O'RNATISH (PWA), SOZLAMALAR
+   ===================================================================== */
+const menu = $("menu");
+$("menuBtn").onclick = e => { e.stopPropagation(); menu.classList.toggle("open"); };
+document.addEventListener("click", () => menu.classList.remove("open"));
+
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; info("✅ O'rnatildi", "<p>Ilova bosh ekranga qo'shildi.</p>"); });
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (standalone) $("installBtn").style.display = "none";
+$("installBtn").onclick = async () => {
+  if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; return; }
+  info("📲 Ilovani yuklab olish", `
+    <p>Brauzer menyusi orqali o'rnating:</p>
+    <ol>
+      <li><b>Android (Chrome):</b> ⋮ menyu → <i>«Ilovani o'rnatish»</i> yoki <i>«Bosh ekranga qo'shish»</i></li>
+      <li><b>iPhone (Safari):</b> «Ulashish» ⬆️ → <i>«Bosh ekranga qo'shish»</i></li>
+      <li><b>Kompyuter (Chrome/Edge):</b> manzil satridagi ⊕ belgisi → <i>«O'rnatish»</i></li>
+    </ol>`);
+};
+$("refreshBtn").onclick = () => poll();
+$("aboutBtn").onclick = () => info("🌱 Aqlli issiqxona", `
+  <p>ESP32-S3 asosidagi mini loyiha. Qurilma tuproq namligini kuzatib, kerak bo'lganda o'zi suv quyadi,
+  gaz xavfida ogohlantiradi, issiqda oynani ochadi va o'zini ventilator bilan sovutadi.</p>
+  <p>Bu sahifa ma'lumotlarni faqat <b>ko'rsatadi</b> — sozlamalar alohida shaxsiy panelda o'zgartiriladi.</p>`);
+
+function info(title, html) { $("infoTitle").textContent = title; $("infoBody").innerHTML = html; $("infoDlg").showModal(); }
+
+const dlg = $("settingsDlg");
+$("settingsBtn").onclick = () => {
+  const s = settings();
+  $("sDb").value = s.dbUrl; $("sPath").value = s.key; $("sInt").value = s.interval;
+  dlg.showModal();
+};
+dlg.addEventListener("close", () => {
+  if (dlg.returnValue === "save") {
+    ls.set(LS_SET, { dbUrl: $("sDb").value.trim() || DEFAULTS.dbUrl, key: $("sPath").value.trim() || DEFAULTS.key,
+                     interval: Number($("sInt").value) || DEFAULTS.interval });
+  } else if (dlg.returnValue === "reset") {
+    try { localStorage.removeItem(LS_SET); } catch {}
+  } else return;
+  lastPayload = null; lastChange = 0; lastFetchOk = 0; poll();
+});
+
+/* =====================================================================
+   8. ISHGA TUSHIRISH
+   ===================================================================== */
+(function start() {
+  const last = ls.get(LS_LAST);
+  if (last && last.raw) { try { render(interpret(last.raw)); } catch {} }   // oflaynda oxirgi ma'lumot
+  poll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Issiqxona — boshqaruv paneli</title>
+<meta name="theme-color" content="#1f7a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f3f6f2; --card:#fff; --text:#1d2a1f; --muted:#66756a; --line:#e2e8e1;
+    --green:#1f7a3a; --green-soft:#e3f2e6; --red:#d32f2f; --red-soft:#fde7e7;
+    --amber:#b26a00; --amber-soft:#fff3dc; --blue:#1565c0; --blue-soft:#e3eefb;
+    --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1511; --card:#18211b; --text:#e6efe8; --muted:#93a398; --line:#26332a;
+      --green:#5cc47a; --green-soft:#1d3324; --red:#ff6b6b; --red-soft:#3a1d1d;
+      --amber:#ffb74d; --amber-soft:#3a2d17; --blue:#64a8ff; --blue-soft:#1a2a3d; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:90px}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;
+    padding:14px 18px;border-bottom:1px solid var(--line)}
+  header .logo{font-size:24px}
+  header .t{flex:1;min-width:0}
+  header h1{font-size:18px;margin:0;line-height:1.2}
+  header small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card > p.d{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;background:var(--line);color:var(--text);
+    transition:filter .15s, transform .1s}
+  .btn:hover{filter:brightness(.95)} .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.danger{background:var(--red-soft);color:var(--red)}
+  .btn.blue{background:var(--blue-soft);color:var(--blue)}
+  .btn.sm{padding:6px 10px;font-size:12.5px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=url]{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
+  .msg{display:none;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .msg.show{display:block}
+  .msg.err{background:var(--red-soft);color:var(--red)}
+  .msg.ok{background:var(--green-soft);color:var(--green)}
+  .msg.warn{background:var(--amber-soft);color:var(--amber)}
+  details{margin-top:12px} summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+  .login{max-width:420px;margin:40px auto}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .between{justify-content:space-between}
+
+  /* sozlama qatori */
+  .set{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+  .set:first-of-type{border-top:0}
+  .set .nm{font-weight:600}
+  .set .hint{grid-column:1/-1;color:var(--muted);font-size:13px}
+  .set .ctl{display:flex;align-items:center;gap:8px}
+  .set .ctl input[type=number]{width:96px;text-align:right}
+  .set .unit{color:var(--muted);font-size:13px;min-width:22px}
+  .set input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--green)}
+  .set.changed{background:linear-gradient(90deg,var(--amber-soft),transparent 70%);border-radius:10px;padding-left:10px;margin-left:-10px}
+  .set .extra{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+  .switch{position:relative;width:50px;height:28px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s;cursor:pointer}
+  .switch span::after{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .switch input:checked + span{background:var(--green)}
+  .switch input:checked + span::after{transform:translateX(22px)}
+
+  .live{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .live div{background:var(--bg);border-radius:12px;padding:10px 12px}
+  .live b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+  .live small{color:var(--muted);font-size:12px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px}
+  .dot.on{background:var(--green)} .dot.off{background:var(--red)}
+
+  .savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .savebar.show{display:block}
+  .savebar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  [hidden]{display:none!important}
+  @media (max-width:520px){
+    main{padding:12px} .card{padding:14px}
+    .set .ctl input[type=number]{width:80px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚙️</div>
+  <div class="t">
+    <h1>Issiqxona — boshqaruv paneli</h1>
+    <small id="who">Shaxsiy sahifa · faqat admin uchun</small>
+  </div>
+  <button class="btn sm" id="logoutBtn" hidden>Chiqish</button>
+</header>
+
+<main>
+  <!-- ========== KIRISH ========== -->
+  <section id="loginView" class="login" hidden>
+    <div class="card">
+      <h2>🔐 Kirish</h2>
+      <p class="d">Supabase'da yaratilgan <b>admin</b> foydalanuvchisi bilan kiring.</p>
+      <form id="loginForm">
+        <label class="f" for="lEmail">Email</label>
+        <input id="lEmail" type="email" autocomplete="username" value="admin@issiqxona.uz" required>
+        <label class="f" for="lPass">Parol</label>
+        <input id="lPass" type="password" autocomplete="current-password" required>
+        <label class="row" style="margin-top:12px;font-size:14px;gap:6px"><input type="checkbox" id="lRemember" checked> Shu qurilmada eslab qolish</label>
+        <div class="msg err" id="loginMsg"></div>
+        <button class="btn primary" style="width:100%;margin-top:14px" id="loginBtn">Kirish</button>
+      </form>
+      <details id="connBox">
+        <summary>Ulanish sozlamalari (Supabase)</summary>
+        <label class="f" for="cDb">Project URL</label>
+        <input id="cDb" type="url" placeholder="https://xxxx.supabase.co">
+        <label class="f" for="cKey">Publishable (anon) kalit</label>
+        <input id="cKey" type="text" placeholder="sb_publishable_...">
+        <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="connSave">Saqlash</button></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========== PANEL ========== -->
+  <section id="appView" hidden>
+    <div class="msg" id="appMsg"></div>
+
+    <div class="card">
+      <div class="row between">
+        <h2>📡 Hozirgi holat</h2>
+        <span style="font-size:13px;color:var(--muted)"><span class="dot" id="liveDot"></span><span id="liveText">yuklanmoqda…</span></span>
+      </div>
+      <p class="d">Datchiklarni sozlash (kalibrlash) uchun jonli qiymatlar.</p>
+      <div class="live" id="live"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn blue" id="pumpNowBtn">💧 Hozir suv quy</button>
+        <span id="pumpNowMsg" style="font-size:13px;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <div id="groups"></div>
+
+    <div class="card">
+      <h2>🧰 Boshqa amallar</h2>
+      <p class="d">Standart qiymatlar ESP32 kodidagi boshlang'ich qiymatlar bilan bir xil.</p>
+      <div class="row">
+        <button class="btn" id="reloadBtn">🔄 Bazadan qayta yuklash</button>
+        <button class="btn danger" id="defaultsBtn">↩️ Standart qiymatlarni qo'yish</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="savebar" id="saveBar"><div class="in">
+  <span id="saveInfo">O'zgarishlar saqlanmagan</span>
+  <div class="row">
+    <button class="btn" id="discardBtn">Bekor qilish</button>
+    <button class="btn primary" id="saveBtn">💾 Saqlash</button>
+  </div>
+</div></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   1. ULANISH — Supabase loyihangiz (tayyor yozilgan)
+      (yoki kirish sahifasidagi "Ulanish sozlamalari" orqali kiriting)
+   ===================================================================== */
+const DEFAULTS = {
+  url: "https://jwllhcvixqikahzvqpft.supabase.co",
+  key: "sb_publishable_Tp8c5EXX-ij5zK8TWXVtMQ_pjECAW-N"
+};
+
+/* =====================================================================
+   2. SOZLAMALAR RO'YXATI (ESP32 kodidagi nomlar va chegaralar bilan bir xil)
+   Bazada bu yerda yo'q yangi sozlama paydo bo'lsa, u "Boshqa sozlamalar"
+   bo'limida avtomatik chiqadi — panel ESP32 kodi o'zgarsa ham ishlaydi.
+   ===================================================================== */
+const SCHEMA = [
+  { group: "🪴 Sug'orish", desc: "Tuproq namligi chegaradan tushsa, nasos suv quyadi.", items: [
+    { key: "soilMin", name: "Suv quyish chegarasi", unit: "%", min: 0, max: 100, step: 1, def: 35, range: true,
+      hint: "Tuproq namligi shundan past bo'lsa — suv quyiladi." },
+    { key: "pumpSeconds", name: "Bir marta suv quyish vaqti", unit: "s", min: 1, max: 60, step: 1, def: 5, range: true,
+      hint: "Nasos har safar necha soniya ishlaydi." },
+    { key: "soakSeconds", name: "Suvdan keyin kutish", unit: "s", min: 5, max: 3600, step: 5, def: 60,
+      hint: "Tuproq suvni shimishi uchun keyingi tekshiruvgacha kutish (tuvak toshib ketmasligi uchun)." },
+    { key: "soilDryRaw", name: "Quruq tuproq qiymati", unit: "", min: 0, max: 4095, step: 1, def: 3500, calib: "soilRaw",
+      hint: "Datchik quruq tuproqda (yoki havoda) ko'rsatadigan xom qiymat = 0%." },
+    { key: "soilWetRaw", name: "Ho'l tuproq qiymati", unit: "", min: 0, max: 4095, step: 1, def: 1400, calib: "soilRaw",
+      hint: "Datchik suvga to'yingan tuproqda ko'rsatadigan xom qiymat = 100%." }
+  ]},
+  { group: "💨 Gaz xavfi", desc: "Gaz chegaradan oshsa — qizil LED, buzzer va oyna ochiladi.", items: [
+    { key: "gasLimit", name: "Gaz signal chegarasi", unit: "%", min: 1, max: 100, step: 1, def: 40, range: true,
+      hint: "Gaz miqdori shundan oshsa signal beriladi. Hozirgi qiymatdan biroz yuqori qo'ying." },
+    { key: "buzzerEnabled", name: "Buzzer ovozi", type: "bool", def: true,
+      hint: "O'chirilsa, xavfda faqat qizil LED yonadi." }
+  ]},
+  { group: "🌀 ESP32 ventilatori", desc: "ESP32-S3 chipini sovutadigan mini ventilator.", items: [
+    { key: "fanOnTemp", name: "Yoqilish harorati", unit: "°C", min: 30, max: 90, step: 0.5, def: 55, range: true,
+      hint: "Chip shu haroratga qizisa ventilator yoqiladi." },
+    { key: "fanOffTemp", name: "O'chish harorati", unit: "°C", min: 25, max: 85, step: 0.5, def: 48, range: true,
+      hint: "Chip shu haroratgacha sovusa o'chadi. Yoqilish haroratidan past bo'lishi shart." }
+  ]},
+  { group: "🪟 Oyna (servo)", desc: "Xona issiq bo'lsa yoki gaz xavfida oyna ochiladi.", items: [
+    { key: "windowTemp", name: "Oyna ochilish harorati", unit: "°C", min: 10, max: 50, step: 0.5, def: 30, range: true,
+      hint: "Xona harorati shundan oshsa oyna ochiladi (1 °C sovusa yopiladi)." },
+    { key: "windowOpenAng", name: "Ochiq holat burchagi", unit: "°", min: 0, max: 180, step: 1, def: 90, range: true, hint: "" },
+    { key: "windowCloseAng", name: "Yopiq holat burchagi", unit: "°", min: 0, max: 180, step: 1, def: 0, range: true, hint: "" }
+  ]},
+  { group: "📶 Tizim", desc: "", items: [
+    { key: "sendSeconds", name: "Ma'lumot yuborish oralig'i", unit: "s", min: 2, max: 300, step: 1, def: 5,
+      hint: "ESP32 necha soniyada bir ma'lumot yuboradi va sozlamalarni tekshiradi." }
+  ]}
+];
+const KNOWN = new Map(SCHEMA.flatMap(g => g.items).map(i => [i.key, i]));
+
+/* =====================================================================
+   3. YORDAMCHILAR
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { for (const s of [localStorage, sessionStorage]) { try { const v = s.getItem(k); if (v) return JSON.parse(v); } catch {} } return d; },
+  set(k, v, persist = true) { try { (persist ? localStorage : sessionStorage).setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch {} }
+};
+const LS_CONN = "issiqxona.admin.conn2", LS_AUTH = "issiqxona.admin.auth2";
+function conn() {
+  const c = Object.assign({}, DEFAULTS, store.get(LS_CONN, {}));
+  c.url = String(c.url || "").trim().replace(/\/+$/, "");
+  c.key = String(c.key || "").trim();
+  return c;
+}
+const configured = () => { const c = conn(); return /^https:\/\/.+/.test(c.url) && c.key.length > 20; };
+
+function msg(el, text, kind) { el.textContent = text || ""; el.className = "msg" + (text ? " show " + (kind || "") : ""); }
+function appMsg(text, kind, ms) {
+  msg($("appMsg"), text, kind);
+  clearTimeout(appMsg.t);
+  if (ms) appMsg.t = setTimeout(() => msg($("appMsg"), ""), ms);
+}
+const num = v => { const n = typeof v === "number" ? v : parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : undefined; };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function authError(j, status) {
+  const t = String(j.error_code || j.error_description || j.msg || j.message || j.error || "").toLowerCase();
+  if (t.includes("invalid") && (t.includes("credential") || t.includes("grant") || t.includes("login"))) return "Email yoki parol noto'g'ri.";
+  if (t.includes("not_confirmed") || t.includes("not confirmed")) return "Email tasdiqlanmagan — Supabase'da foydalanuvchini «Auto Confirm» bilan yarating.";
+  if (t.includes("rate") || status === 429) return "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.";
+  if (t.includes("api key") || t.includes("apikey") || status === 401) return "Kalit (publishable key) noto'g'ri.";
+  return "Kirib bo'lmadi: " + (t || status);
+}
+
+/* =====================================================================
+   4. SUPABASE AUTH (REST) — kirish va tokenni yangilash
+   ===================================================================== */
+let auth = store.get(LS_AUTH, null);
+
+async function authRequest(grant, body) {
+  const c = conn();
+  const r = await fetch(c.url + "/auth/v1/token?grant_type=" + grant, {
+    method: "POST", headers: { apikey: c.key, "Content-Type": "application/json" }, body: JSON.stringify(body)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(authError(j, r.status));
+  return j;
+}
+function keepAuth(j, remember) {
+  auth = { token: j.access_token, refreshToken: j.refresh_token, email: j.user && j.user.email,
+           exp: Date.now() + (Number(j.expires_in) || 3600) * 1000, remember };
+  store.del(LS_AUTH); store.set(LS_AUTH, auth, remember);
+}
+async function signIn(email, password, remember) {
+  keepAuth(await authRequest("password", { email, password }), remember);
+}
+async function token() {
+  if (!auth) throw new Error("login");
+  if (Date.now() < auth.exp - 60000) return auth.token;
+  try { keepAuth(await authRequest("refresh_token", { refresh_token: auth.refreshToken }), auth.remember); }
+  catch { logout(); throw new Error("login"); }
+  return auth.token;
+}
+
+/* =====================================================================
+   5. JADVALLAR (Supabase REST)
+   ===================================================================== */
+// table: jadval nomi; patch berilsa — o'zgartiradi, bo'lmasa — o'qiydi
+async function db(table, patch, withAuth = true) {
+  const c = conn();
+  const headers = { apikey: c.key };
+  if (withAuth) headers.Authorization = "Bearer " + await token();
+  const opts = { method: "GET", cache: "no-store", headers };
+  if (patch !== undefined) {
+    opts.method = "PATCH";
+    headers["Content-Type"] = "application/json";
+    headers.Prefer = "return=representation";
+    opts.body = JSON.stringify(patch);
+  }
+  const r = await fetch(c.url + "/rest/v1/" + table + "?id=eq.1&select=*", opts);
+  if (r.status === 401) { if (withAuth && auth) auth.exp = 0; throw new Error("Ruxsat yo'q (401). Qayta kiring."); }
+  if (r.status === 404) throw new Error("«" + table + "» jadvali topilmadi — Supabase'dagi 2-qadam kodini qayta ishga tushiring.");
+  if (!r.ok) throw new Error("Server xatosi: " + r.status);
+  const rows = await r.json();
+  const row = Array.isArray(rows) ? rows[0] : rows;
+  if (!row) throw new Error(patch !== undefined || withAuth
+    ? "Bu foydalanuvchiga ruxsat yo'q — admin emaili aynan admin@issiqxona.uz bo'lishi kerak."
+    : "Ma'lumot topilmadi.");
+  return row;
+}
+
+/* =====================================================================
+   6. SOZLAMALAR FORMASI
+   ===================================================================== */
+let original = {};   // bazadagi qiymatlar
+let current = {};    // formadagi qiymatlar
+
+function itemFor(key, value) {
+  if (KNOWN.has(key)) return KNOWN.get(key);
+  if (typeof value === "boolean") return { key, name: key, type: "bool", def: value, hint: "ESP32 kodidagi yangi sozlama" };
+  if (typeof value === "number") return { key, name: key, unit: "", min: -1e9, max: 1e9, step: "any", def: value, hint: "ESP32 kodidagi yangi sozlama" };
+  return { key, name: key, type: "text", def: value ?? "", hint: "ESP32 kodidagi yangi sozlama" };
+}
+
+function buildForm() {
+  const wrap = $("groups"); wrap.innerHTML = "";
+  const groups = SCHEMA.map(g => ({ ...g, items: [...g.items] }));
+  const unknown = Object.keys(original).filter(k => !KNOWN.has(k) && original[k] !== null && typeof original[k] !== "object");
+  if (unknown.length) groups.push({ group: "🧩 Boshqa sozlamalar", desc: "Bazada bor, lekin panelga tanish bo'lmagan sozlamalar.",
+                                     items: unknown.map(k => itemFor(k, original[k])) });
+  for (const g of groups) {
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h2>${g.group}</h2>${g.desc ? `<p class="d">${g.desc}</p>` : ""}`;
+    for (const it of g.items) card.appendChild(row(it));
+    wrap.appendChild(card);
+  }
+  refreshChanged();
+  renderLive();
+}
+
+function row(it) {
+  const el = document.createElement("div"); el.className = "set"; el.dataset.key = it.key;
+  const v = current[it.key];
+  if (it.type === "bool") {
+    el.innerHTML = `<div class="nm"></div><label class="switch"><input type="checkbox"><span></span></label><div class="hint"></div>`;
+    const cb = el.querySelector("input"); cb.checked = v === true;
+    cb.onchange = () => { current[it.key] = cb.checked; refreshChanged(); };
+  } else if (it.type === "text") {
+    el.innerHTML = `<div class="nm"></div><div class="ctl"><input type="text"></div><div class="hint"></div>`;
+    const inp = el.querySelector("input"); inp.value = v ?? "";
+    inp.oninput = () => { current[it.key] = inp.value; refreshChanged(); };
+  } else {
+    el.innerHTML = `<div class="nm"></div><div class="ctl"><input type="number"><span class="unit"></span></div>
+      ${it.range ? `<input type="range">` : ""}<div class="hint"></div>${it.calib ? `<div class="extra"></div>` : ""}`;
+    const n = el.querySelector("input[type=number]"), rg = el.querySelector("input[type=range]");
+    for (const x of [n, rg]) if (x) { x.min = it.min; x.max = it.max; x.step = it.step; }
+    el.querySelector(".unit").textContent = it.unit || "";
+    const setVal = (val, from) => {
+      current[it.key] = val;
+      if (from !== n) n.value = val;
+      if (rg && from !== rg) rg.value = val;
+      refreshChanged();
+    };
+    n.value = v ?? ""; if (rg) rg.value = v ?? it.def;
+    n.oninput = () => { const x = num(n.value); if (x !== undefined) setVal(x, n); };
+    n.onblur = () => { const x = num(n.value); setVal(clamp(x ?? it.def, it.min, it.max), null); };
+    if (rg) rg.oninput = () => setVal(Number(rg.value), rg);
+    if (it.calib) {
+      const ex = el.querySelector(".extra");
+      ex.innerHTML = `<span>Hozirgi xom qiymat: <b class="cv">—</b></span>`;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.textContent = "Hozirgisini qo'yish";
+      b.onclick = () => { const raw = liveData[it.calib]; if (raw !== undefined) setVal(Math.round(raw), null); else appMsg("Jonli qiymat hali kelmagan.", "warn", 3000); };
+      ex.appendChild(b);
+    }
+  }
+  el.querySelector(".nm").textContent = it.name;
+  el.querySelector(".hint").textContent = it.hint || "";
+  return el;
+}
+
+function changedKeys() {
+  return Object.keys(current).filter(k => JSON.stringify(current[k]) !== JSON.stringify(original[k]));
+}
+function refreshChanged() {
+  const ch = changedKeys();
+  document.querySelectorAll(".set").forEach(el => el.classList.toggle("changed", ch.includes(el.dataset.key)));
+  $("saveBar").classList.toggle("show", ch.length > 0);
+  $("saveInfo").textContent = ch.length + " ta o'zgarish saqlanmagan";
+}
+
+function validate() {
+  const c = current, errs = [];
+  if (num(c.fanOffTemp) >= num(c.fanOnTemp)) errs.push("Ventilator o'chish harorati yoqilish haroratidan past bo'lishi kerak.");
+  if (num(c.soilDryRaw) === num(c.soilWetRaw)) errs.push("Quruq va ho'l tuproq qiymatlari bir xil bo'lmasligi kerak.");
+  for (const k of changedKeys()) {
+    const it = KNOWN.get(k);
+    if (it && it.type !== "bool" && it.type !== "text") {
+      const v = num(c[k]);
+      if (v === undefined || v < it.min || v > it.max) errs.push(`«${it.name}» ${it.min}–${it.max} oralig'ida bo'lishi kerak.`);
+    }
+  }
+  return errs;
+}
+
+async function save() {
+  const errs = validate();
+  if (errs.length) { appMsg(errs.join(" "), "err"); return; }
+  const patch = {};
+  for (const k of changedKeys()) patch[k] = current[k];
+  $("saveBtn").disabled = true;
+  try {
+    await db("greenhouse_config", { config: { ...original, ...patch } });
+    Object.assign(original, patch);
+    refreshChanged();
+    appMsg("✅ Saqlandi. ESP32 bir necha soniyada yangi sozlamalarni oladi.", "ok", 5000);
+  } catch (e) { handleErr(e); }
+  finally { $("saveBtn").disabled = false; }
+}
+
+function resetCurrent() {
+  current = {};
+  for (const it of KNOWN.values()) current[it.key] = original[it.key] ?? it.def;
+  for (const k of Object.keys(original)) if (!(k in current)) current[k] = original[k];
+  buildForm();
+}
+
+async function loadConfig() {
+  try {
+    const cfg = (await db("greenhouse_config")).config;
+    original = {};
+    if (cfg && typeof cfg === "object") Object.assign(original, cfg);
+    else appMsg("Bazada hali sozlamalar yo'q — ESP32 birinchi ulanganda yozadi. Hozir standart qiymatlar ko'rsatilmoqda; saqlasangiz bazaga yoziladi.", "warn");
+    resetCurrent();
+  } catch (e) { handleErr(e); }
+}
+
+/* =====================================================================
+   7. JONLI HOLAT (status — ochiq ma'lumot)
+   ===================================================================== */
+let liveData = {}, liveTimer, lastLive = "", lastLiveChange = 0;
+const LIVE = [
+  ["soil", "Tuproq namligi", "%"], ["soilRaw", "Tuproq (xom)", ""], ["gas", "Gaz", "%"], ["gasRaw", "Gaz (xom)", ""],
+  ["temp", "Xona harorati", "°C"], ["hum", "Havo namligi", "%"], ["chipTemp", "ESP32 harorati", "°C"],
+  ["pump", "Nasos", ""], ["fan", "Ventilator", ""], ["window", "Oyna", ""]
+];
+async function pollLive() {
+  clearTimeout(liveTimer);
+  try {
+    const row = await db("greenhouse_status", undefined, false);
+    const s = row.data;
+    const text = JSON.stringify(s);
+    if (text !== lastLive) { lastLive = text; lastLiveChange = Date.now(); }
+    liveData = s && typeof s === "object" ? s : {};
+    renderLive();
+  } catch { /* ochiq o'qish yopiq bo'lsa ham panel ishlayveradi */ }
+  const online = lastLiveChange && Date.now() - lastLiveChange < 30000;
+  $("liveDot").className = "dot " + (online ? "on" : "off");
+  $("liveText").textContent = online ? "ESP32 onlayn" : (lastLiveChange ? "ESP32 oflayn" : "ma'lumot yo'q");
+  liveTimer = setTimeout(pollLive, 4000);
+}
+function renderLive() {
+  const box = $("live"); box.innerHTML = "";
+  for (const [k, label, unit] of LIVE) {
+    let v = liveData[k];
+    if (v === undefined || v === null) continue;
+    if (typeof v === "boolean") v = k === "window" ? (v ? "Ochiq" : "Yopiq") : (v ? "Yoniq" : "O'chiq");
+    else if (typeof v === "number") v = (Math.round(v * 10) / 10) + (unit ? " " + unit : "");
+    const d = document.createElement("div");
+    d.innerHTML = `<b></b><small></small>`; d.querySelector("b").textContent = String(v); d.querySelector("small").textContent = label;
+    box.appendChild(d);
+  }
+  if (!box.children.length) box.innerHTML = `<div><small>ESP32 hali ma'lumot yubormagan</small></div>`;
+  document.querySelectorAll(".set .cv").forEach(el => {
+    const key = el.closest(".set").dataset.key, it = KNOWN.get(key);
+    const raw = it && liveData[it.calib]; el.textContent = raw !== undefined ? raw : "—";
+  });
+}
+
+/* =====================================================================
+   8. EKRANLAR VA TUGMALAR
+   ===================================================================== */
+function handleErr(e) {
+  if (e.message === "login") { showLogin("Sessiya tugadi, qayta kiring."); return; }
+  appMsg(e.message === "Failed to fetch" ? "Internetga ulanib bo'lmadi yoki manzil noto'g'ri." : e.message, "err");
+}
+function showLogin(text) {
+  clearTimeout(liveTimer);
+  $("appView").hidden = true; $("loginView").hidden = false; $("logoutBtn").hidden = true;
+  $("saveBar").classList.remove("show");
+  $("who").textContent = "Shaxsiy sahifa · faqat admin uchun";
+  const c = conn();
+  $("cKey").value = c.key;
+  $("cDb").value = c.url;
+  if (!configured()) { $("connBox").open = true; text = text || "Avval Supabase ulanish ma'lumotlarini kiriting."; }
+  msg($("loginMsg"), text || "", text ? "err" : "");
+}
+function showApp() {
+  $("loginView").hidden = true; $("appView").hidden = false; $("logoutBtn").hidden = false;
+  $("who").textContent = "Kirgan: " + (auth && auth.email || "admin");
+  loadConfig(); pollLive();
+}
+function logout() { auth = null; store.del(LS_AUTH); showLogin(); }
+
+$("connSave").onclick = () => {
+  store.set(LS_CONN, { url: $("cDb").value.trim() || DEFAULTS.url, key: $("cKey").value.trim() || DEFAULTS.key });
+  msg($("loginMsg"), configured() ? "" : "Ulanish ma'lumotlari to'liq emas.", "err");
+};
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!configured()) { showLogin(); return; }
+  $("loginBtn").disabled = true; msg($("loginMsg"), "");
+  try { await signIn($("lEmail").value.trim(), $("lPass").value, $("lRemember").checked); $("lPass").value = ""; showApp(); }
+  catch (err) { msg($("loginMsg"), err.message === "Failed to fetch" ? "Internetga ulanib bo'lmadi." : err.message, "err"); }
+  finally { $("loginBtn").disabled = false; }
+};
+$("logoutBtn").onclick = () => { if (!changedKeys().length || confirm("Saqlanmagan o'zgarishlar bor. Chiqasizmi?")) logout(); };
+$("saveBtn").onclick = save;
+$("discardBtn").onclick = resetCurrent;
+$("reloadBtn").onclick = () => { if (!changedKeys().length || confirm("Saqlanmagan o'zgarishlar yo'qoladi. Davom etasizmi?")) loadConfig(); };
+$("defaultsBtn").onclick = () => {
+  for (const it of KNOWN.values()) current[it.key] = it.def;
+  buildForm(); appMsg("Standart qiymatlar qo'yildi — tasdiqlash uchun «Saqlash»ni bosing.", "warn", 6000);
+};
+$("pumpNowBtn").onclick = async () => {
+  const b = $("pumpNowBtn"); b.disabled = true; $("pumpNowMsg").textContent = "Yuborilmoqda…";
+  try { await db("greenhouse_command", { pump_now: true }); $("pumpNowMsg").textContent = "✅ Buyruq yuborildi — ESP32 bir necha soniyada suv quyadi."; }
+  catch (e) { $("pumpNowMsg").textContent = ""; handleErr(e); }
+  finally { setTimeout(() => { b.disabled = false; $("pumpNowMsg").textContent = ""; }, 6000); }
+};
+window.addEventListener("beforeunload", e => { if (changedKeys().length) { e.preventDefault(); e.returnValue = ""; } });
+
+/* =====================================================================
+   9. ISHGA TUSHIRISH
+   ===================================================================== */
+if (auth && auth.refreshToken && configured()) showApp(); else showLogin();
+</script>
+</body>
+</html>
